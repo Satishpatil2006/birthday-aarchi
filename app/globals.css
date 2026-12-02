@@ -1,26 +1,206 @@
 @import "tailwindcss";
 
+/* =================================
+   GLOBAL THEME
+================================= */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #10091f;
+  --foreground: #ffffff;
+  --primary: #c084fc;
+  --secondary: #f472b6;
+  --gold: #fcd98b;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =================================
+   SELECTION
+================================= */
+
+::selection {
+  background: #c084fc;
+  color: #ffffff;
+}
+
+/* =================================
+   CUSTOM SCROLLBAR
+================================= */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #10091f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    to bottom,
+    #c084fc,
+    #f472b6
+  );
+  border-radius: 20px;
+}
+
+/* =================================
+   GRADIENT TEXT
+================================= */
+
+.gradient-text {
+  background: linear-gradient(
+    120deg,
+    #f9a8d4,
+    #c084fc,
+    #fcd98b
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* =================================
+   GLASS EFFECT
+================================= */
+
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 24px;
+}
+
+/* =================================
+   GLOW EFFECTS
+================================= */
+
+.pink-glow {
+  box-shadow: 0 0 40px rgba(244, 114, 182, 0.2);
+}
+
+.purple-glow {
+  box-shadow: 0 0 40px rgba(192, 132, 252, 0.2);
+}
+
+/* =================================
+   FLOATING ANIMATION
+================================= */
+
+@keyframes floating {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+.floating {
+  animation: floating 4s ease-in-out infinite;
+}
+
+/* =================================
+   GLOWING PARTICLES
+================================= */
+
+@keyframes sparkle {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+.sparkle {
+  animation: sparkle 2s ease-in-out infinite;
+}
+
+/* =================================
+   BUTTON HOVER
+================================= */
+
+.premium-button {
+  background: linear-gradient(
+    110deg,
+    #ec4899,
+    #9333ea
+  );
+
+  color: white;
+  border-radius: 999px;
+  padding: 14px 32px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.premium-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 35px rgba(236, 72, 153, 0.3);
+}
+
+/* =================================
+   IMAGE HOVER
+================================= */
+
+.gallery-image {
+  transition: transform 0.7s ease;
+}
+
+.gallery-image:hover {
+  transform: scale(1.06);
+}
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 768px) {
+  html {
+    scroll-padding-top: 60px;
+  }
+
+  body {
+    font-size: 14px;
+  }
+}
+
+/* =================================
+   ACCESSIBILITY
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
