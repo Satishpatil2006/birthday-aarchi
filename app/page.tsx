@@ -6,32 +6,28 @@ import {
   Heart,
   Gift,
   Sparkles,
-  Music2,
   Star,
   Cake,
   Mail,
-  ChevronDown,
+  Camera,
 } from "lucide-react";
 import confetti from "canvas-confetti";
 
 const memories = [
   {
-    image:
-      "https://images.unsplash.com/photo-1511988617509-a57c8a288659?w=800",
-    title: "Beautiful Moments",
-    subtitle: "Every moment is special",
+    image: "/images/aarchi-portrait.jpg",
+    title: "Simply Beautiful",
+    subtitle: "A smile that makes every moment brighter.",
   },
   {
-    image:
-      "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800",
-    title: "Endless Smiles",
-    subtitle: "Keep smiling always",
+    image: "/images/aarchi-friends.jpg",
+    title: "Beautiful Together",
+    subtitle: "Memories worth keeping forever.",
   },
   {
-    image:
-      "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=800",
-    title: "Celebrations",
-    subtitle: "Life is a beautiful journey",
+    image: "/images/guduu-portrait.jpg",
+    title: "Elegance & Grace",
+    subtitle: "A special moment captured in time.",
   },
 ];
 
@@ -42,174 +38,244 @@ export default function Home() {
 
   const celebrate = () => {
     confetti({
-      particleCount: 180,
-      spread: 110,
-      origin: { y: 0.65 },
+      particleCount: 150,
+      spread: 100,
+      origin: { y: 0.6 },
+      colors: ["#f9a8d4", "#c084fc", "#fcd34d", "#ffffff"],
     });
   };
 
-  const openGift = () => {
-    setGiftOpened(true);
-    celebrate();
-  };
-
-  const blowCandles = () => {
-    setCandlesBlown(true);
-    celebrate();
+  const scrollTo = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({
+      behavior: "smooth",
+    });
   };
 
   return (
     <main className="min-h-screen overflow-hidden bg-[#10091f] text-white">
-      {/* BACKGROUND EFFECTS */}
+
+      {/* BACKGROUND */}
+
       <div className="pointer-events-none fixed inset-0 overflow-hidden">
         <div className="absolute -left-40 top-20 h-96 w-96 rounded-full bg-purple-700/20 blur-[120px]" />
-        <div className="absolute -right-40 top-96 h-96 w-96 rounded-full bg-pink-600/20 blur-[120px]" />
+        <div className="absolute -right-40 top-1/3 h-96 w-96 rounded-full bg-pink-600/20 blur-[120px]" />
         <div className="absolute bottom-0 left-1/3 h-96 w-96 rounded-full bg-amber-500/10 blur-[120px]" />
+
+        {Array.from({ length: 20 }).map((_, i) => (
+          <motion.span
+            key={i}
+            className="absolute text-purple-200/30"
+            style={{
+              left: `${(i * 37 + 11) % 100}%`,
+              top: `${(i * 53 + 7) % 100}%`,
+            }}
+            animate={{
+              opacity: [0.2, 0.8, 0.2],
+              y: [0, -15, 0],
+            }}
+            transition={{
+              duration: 3 + (i % 4),
+              repeat: Infinity,
+            }}
+          >
+            ✦
+          </motion.span>
+        ))}
       </div>
 
-      {/* NAVIGATION */}
-      <nav className="relative z-10 flex items-center justify-between px-6 py-7 md:px-16">
+      {/* NAVBAR */}
+
+      <nav className="relative z-10 flex items-center justify-between border-b border-white/10 px-6 py-6 md:px-16">
         <div className="flex items-center gap-2">
-          <Heart className="fill-pink-400 text-pink-400" size={20} />
-          <span className="font-serif text-xl tracking-widest">
+          <Heart className="fill-pink-400 text-pink-400" />
+          <span className="font-serif tracking-[0.2em]">
             A SPECIAL DAY
           </span>
         </div>
 
-        <span className="text-xs tracking-[0.3em] text-purple-200">
+        <div className="hidden gap-8 text-sm text-purple-100/70 md:flex">
+          <button onClick={() => scrollTo("celebration")}>
+            Celebration
+          </button>
+          <button onClick={() => scrollTo("memories")}>
+            Memories
+          </button>
+          <button onClick={() => scrollTo("letter")}>
+            Letter
+          </button>
+        </div>
+
+        <span className="text-xs tracking-widest text-amber-200">
           MADE WITH LOVE ✨
         </span>
       </nav>
 
-      {/* HERO SECTION */}
-      <section className="relative flex min-h-[85vh] flex-col items-center justify-center px-5 text-center">
+      {/* HERO */}
+
+      <section className="relative z-10 flex min-h-[90vh] flex-col items-center justify-center px-5 text-center">
+
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1 }}
         >
-          <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-purple-300/20 bg-white/5 px-5 py-3 text-sm text-pink-200 backdrop-blur-xl">
+          <div className="mb-9 inline-flex items-center gap-3 rounded-full border border-purple-300/20 bg-white/5 px-6 py-3 text-sm text-pink-200">
             <Sparkles size={16} />
             A little surprise made just for you
             <Sparkles size={16} />
           </div>
 
-          <p className="mb-5 text-sm uppercase tracking-[0.5em] text-amber-200">
+          <p className="mb-5 text-xs uppercase tracking-[0.5em] text-amber-200">
             Today is all about
           </p>
 
-          <h1 className="font-serif text-6xl font-bold tracking-tight md:text-9xl">
+          <h1 className="font-serif text-7xl font-bold md:text-[130px]">
             <span className="bg-gradient-to-r from-pink-300 via-purple-200 to-amber-200 bg-clip-text text-transparent">
               Aarchi
             </span>
           </h1>
 
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1 }}
-            className="mx-auto mt-8 max-w-xl text-lg leading-8 text-purple-100/70 md:text-xl"
-          >
+          <p className="mx-auto mt-8 max-w-xl text-lg leading-9 text-purple-100/70">
             Some people make the world brighter just by being in it.
-            Today, we celebrate one of those people.
-          </motion.p>
+            Today, we celebrate one of those beautiful souls.
+          </p>
 
-          <motion.button
-            whileHover={{ scale: 1.07 }}
-            whileTap={{ scale: 0.95 }}
-            onClick={() => {
-              document
-                .getElementById("celebration")
-                ?.scrollIntoView({ behavior: "smooth" });
-            }}
-            className="mt-12 rounded-full bg-gradient-to-r from-pink-500 to-purple-600 px-9 py-4 font-semibold shadow-lg shadow-pink-500/20 transition"
+          <button
+            onClick={() => scrollTo("celebration")}
+            className="mt-12 rounded-full bg-gradient-to-r from-pink-500 to-purple-600 px-10 py-4 font-semibold shadow-xl shadow-pink-500/20"
           >
-            Begin Your Surprise <Sparkles className="ml-2 inline" size={18} />
-          </motion.button>
-        </motion.div>
-
-        <motion.div
-          animate={{ y: [0, 12, 0] }}
-          transition={{ duration: 2, repeat: Infinity }}
-          className="absolute bottom-8 text-purple-200/60"
-        >
-          <ChevronDown size={28} />
+            Begin Your Surprise ✨
+          </button>
         </motion.div>
       </section>
 
-      {/* CELEBRATION SECTION */}
+      {/* CELEBRATION */}
+
       <section
         id="celebration"
-        className="relative px-6 py-28 text-center md:px-16"
+        className="relative z-10 px-6 py-28 text-center"
       >
-        <p className="mb-4 text-sm uppercase tracking-[0.4em] text-amber-200">
-          A day to remember
-        </p>
-
-        <h2 className="font-serif text-4xl md:text-6xl">
-          Happy Birthday,
-          <span className="block bg-gradient-to-r from-pink-300 to-amber-200 bg-clip-text text-transparent">
-            Beautiful Aarchi!
-          </span>
-        </h2>
-
-        <p className="mx-auto mt-7 max-w-2xl leading-8 text-purple-100/60">
-          May your life be filled with happiness, endless opportunities,
-          unforgettable adventures and countless reasons to smile.
-        </p>
-
         <motion.div
-          animate={{ rotate: [0, 5, -5, 0] }}
-          transition={{ duration: 4, repeat: Infinity }}
-          className="mx-auto mt-12 text-7xl"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
         >
-          🎉
-        </motion.div>
+          <p className="mb-5 text-sm uppercase tracking-[0.4em] text-amber-200">
+            A day to remember
+          </p>
 
-        <button
-          onClick={celebrate}
-          className="mt-8 rounded-full border border-pink-300/30 px-8 py-3 text-pink-200 transition hover:bg-pink-400/10"
-        >
-          Celebrate! 🎊
-        </button>
+          <h2 className="font-serif text-4xl md:text-7xl">
+            Happy Birthday,
+            <span className="mt-3 block text-pink-300">
+              Beautiful Aarchi!
+            </span>
+          </h2>
+
+          <p className="mx-auto mt-8 max-w-2xl leading-9 text-purple-100/60">
+            May your life be filled with happiness, endless opportunities,
+            unforgettable adventures and countless reasons to smile.
+            May all your dreams find their way to reality.
+          </p>
+
+          <div className="my-12 text-8xl">🎉</div>
+
+          <button
+            onClick={celebrate}
+            className="rounded-full border border-pink-300/30 px-9 py-3 text-pink-200"
+          >
+            Celebrate! 🎊
+          </button>
+        </motion.div>
       </section>
 
-      {/* MEMORIES GALLERY */}
-      <section className="px-6 py-24 md:px-16">
-        <div className="mb-14 text-center">
-          <p className="mb-3 text-sm uppercase tracking-[0.4em] text-amber-200">
+      {/* FEATURED PHOTO */}
+
+      <section className="relative z-10 px-6 py-20">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-2">
+
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="mx-auto w-full max-w-md"
+          >
+            <div className="rounded-[30px] border border-white/15 bg-white/5 p-3">
+              <img
+                src="/images/aarchi-portrait.jpg"
+                alt="Aarchi"
+                className="h-[430px] w-full rounded-[23px] object-cover"
+              />
+            </div>
+          </motion.div>
+
+          <div className="text-center md:text-left">
+            <Camera className="mx-auto mb-6 text-pink-300 md:mx-0" size={32} />
+
+            <p className="mb-4 text-xs uppercase tracking-[0.4em] text-amber-200">
+              A little appreciation
+            </p>
+
+            <h2 className="font-serif text-4xl md:text-5xl">
+              Your smile makes
+              <span className="block text-pink-300">
+                everything brighter.
+              </span>
+            </h2>
+
+            <p className="mt-7 leading-9 text-purple-100/60">
+              Keep being yourself. Keep dreaming big, keep exploring,
+              and never stop believing in the beautiful things waiting
+              for you.
+            </p>
+
+            <Heart className="mt-8 fill-pink-400 text-pink-400" />
+          </div>
+        </div>
+      </section>
+
+      {/* MEMORIES */}
+
+      <section
+        id="memories"
+        className="relative z-10 px-6 py-28 md:px-16"
+      >
+        <div className="mb-16 text-center">
+          <p className="mb-4 text-xs uppercase tracking-[0.4em] text-amber-200">
             A collection of happiness
           </p>
-          <h2 className="font-serif text-4xl md:text-5xl">
+
+          <h2 className="font-serif text-4xl md:text-6xl">
             Beautiful Memories
           </h2>
-          <p className="mt-4 text-sm text-purple-200/50">
-            Placeholder pictures — your real memories can go here.
+
+          <p className="mt-5 text-purple-200/50">
+            Every picture tells a little story.
           </p>
         </div>
 
-        <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-3">
+        <div className="mx-auto grid max-w-6xl gap-9 md:grid-cols-3">
           {memories.map((memory, index) => (
             <motion.div
               key={memory.title}
-              initial={{ opacity: 0, y: 40 }}
+              initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.15 }}
-              whileHover={{ y: -10 }}
-              className="group overflow-hidden rounded-3xl border border-white/10 bg-white/5 p-3 backdrop-blur-xl"
+              whileHover={{ y: -8 }}
+              className="overflow-hidden rounded-[28px] border border-white/10 bg-white/[0.04] p-3"
             >
-              <div className="overflow-hidden rounded-2xl">
-                <img
-                  src={memory.image}
-                  alt={memory.title}
-                  className="h-72 w-full object-cover transition duration-700 group-hover:scale-110"
-                />
-              </div>
+              <img
+                src={memory.image}
+                alt={memory.title}
+                className="h-[390px] w-full rounded-[21px] object-cover"
+              />
 
-              <div className="px-4 py-5">
-                <h3 className="font-serif text-2xl">{memory.title}</h3>
-                <p className="mt-2 text-sm text-purple-200/50">
+              <div className="px-4 py-6">
+                <h3 className="font-serif text-2xl text-pink-100">
+                  {memory.title}
+                </h3>
+
+                <p className="mt-3 text-sm leading-7 text-purple-200/50">
                   {memory.subtitle}
                 </p>
               </div>
@@ -218,120 +284,120 @@ export default function Home() {
         </div>
       </section>
 
-      {/* BIRTHDAY CAKE */}
-      <section className="px-6 py-28 text-center">
-        <div className="mb-8 flex justify-center">
-          <Cake className="text-pink-300" size={35} />
-        </div>
+      {/* CAKE */}
 
-        <h2 className="font-serif text-4xl md:text-5xl">
-          Make a Birthday Wish
+      <section className="relative z-10 px-6 py-28 text-center">
+        <Cake className="mx-auto mb-7 text-pink-300" size={38} />
+
+        <p className="mb-4 text-xs uppercase tracking-[0.4em] text-amber-200">
+          Make a wish
+        </p>
+
+        <h2 className="font-serif text-4xl md:text-6xl">
+          A Birthday Wish
         </h2>
 
-        <p className="mt-5 text-purple-100/60">
+        <p className="mt-6 text-purple-100/60">
           Close your eyes, make a wish and blow out the candles!
         </p>
 
         <div className="my-12">
-          <div className="text-8xl">🕯️</div>
-
-          <div className="mx-auto mt-2 flex h-24 w-64 items-center justify-center rounded-2xl border-b-8 border-pink-700 bg-gradient-to-b from-pink-400 to-pink-600 text-4xl shadow-2xl shadow-pink-500/20">
-            🎂
+          <div className="text-6xl">
+            {candlesBlown ? "✨" : "🕯️ 🕯️ 🕯️"}
           </div>
 
-          <AnimatePresence>
-            {!candlesBlown && (
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0, scale: 0.5 }}
-                className="mt-5 text-amber-200"
-              >
-                ✨ Make a wish! ✨
-              </motion.div>
-            )}
-          </AnimatePresence>
+          <div className="mx-auto mt-4 flex h-28 w-64 items-center justify-center rounded-2xl border-b-8 border-pink-700 bg-gradient-to-b from-pink-400 to-pink-600 text-5xl">
+            🎂
+          </div>
         </div>
 
         <button
-          onClick={blowCandles}
+          onClick={() => {
+            setCandlesBlown(true);
+            celebrate();
+          }}
           disabled={candlesBlown}
-          className="rounded-full bg-gradient-to-r from-pink-500 to-purple-600 px-9 py-4 font-semibold transition hover:scale-105 disabled:opacity-60"
+          className="rounded-full bg-gradient-to-r from-pink-500 to-purple-600 px-10 py-4 font-semibold disabled:opacity-60"
         >
-          {candlesBlown ? "Wish Sent! 💖" : "Blow Out Candles"}
+          {candlesBlown ? "Your wish has been sent! 💖" : "Blow Out Candles"}
         </button>
       </section>
 
-      {/* GIFT SECTION */}
-      <section className="px-6 py-24 text-center">
-        <div className="mb-5 flex justify-center">
-          <Gift className="text-amber-200" size={35} />
-        </div>
+      {/* SURPRISE GIFT */}
 
-        <h2 className="font-serif text-4xl md:text-5xl">
+      <section className="relative z-10 px-6 py-28 text-center">
+        <Gift className="mx-auto mb-7 text-amber-200" size={38} />
+
+        <p className="mb-4 text-xs uppercase tracking-[0.4em] text-amber-200">
+          Something special
+        </p>
+
+        <h2 className="font-serif text-4xl md:text-6xl">
           A Little Surprise
         </h2>
 
-        <p className="mt-5 text-purple-100/60">
-          There is something special waiting for you.
+        <p className="mt-6 text-purple-100/60">
+          There is something special waiting just for you.
         </p>
 
-        <motion.button
-          whileHover={{ scale: 1.1, rotate: 5 }}
-          whileTap={{ scale: 0.9 }}
-          onClick={openGift}
+        <button
+          onClick={() => {
+            setGiftOpened(true);
+            celebrate();
+          }}
           className="mt-12 text-8xl"
         >
           {giftOpened ? "🎀" : "🎁"}
-        </motion.button>
+        </button>
 
         <AnimatePresence>
           {giftOpened && (
             <motion.div
-              initial={{ opacity: 0, y: 30, scale: 0.8 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              className="mx-auto mt-10 max-w-lg rounded-3xl border border-pink-300/20 bg-white/5 p-8 backdrop-blur-xl"
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="mx-auto mt-10 max-w-xl rounded-[30px] border border-pink-300/20 bg-white/[0.05] p-10"
             >
-              <Star className="mx-auto mb-5 text-amber-200" size={35} />
+              <Star className="mx-auto mb-6 text-amber-200" size={38} />
 
               <h3 className="font-serif text-3xl text-pink-200">
                 You Are Special!
               </h3>
 
-              <p className="mt-5 leading-8 text-purple-100/70">
-                Never forget how amazing you are. Keep dreaming, keep
-                growing, and keep shining. The world needs your smile!
+              <p className="mt-6 leading-9 text-purple-100/70">
+                Never forget how amazing you are. Keep dreaming,
+                keep growing, and keep shining. May happiness
+                follow you wherever life takes you.
               </p>
 
-              <div className="mt-5 text-3xl">💝</div>
+              <div className="mt-6 text-4xl">💝</div>
             </motion.div>
           )}
         </AnimatePresence>
-
-        {!giftOpened && (
-          <p className="mt-5 text-xs tracking-widest text-pink-200/60">
-            TAP TO OPEN YOUR GIFT
-          </p>
-        )}
       </section>
 
       {/* PERSONAL LETTER */}
-      <section className="px-6 py-28 text-center">
-        <div className="mb-5 flex justify-center">
-          <Mail className="text-pink-300" size={35} />
-        </div>
 
-        <h2 className="font-serif text-4xl md:text-5xl">
+      <section
+        id="letter"
+        className="relative z-10 px-6 py-28 text-center"
+      >
+        <Mail className="mx-auto mb-7 text-pink-300" size={38} />
+
+        <p className="mb-4 text-xs uppercase tracking-[0.4em] text-amber-200">
+          A message from the heart
+        </p>
+
+        <h2 className="font-serif text-4xl md:text-6xl">
           A Letter For You
         </h2>
 
-        <p className="mt-5 text-purple-100/60">
+        <p className="mt-6 text-purple-100/60">
           Some wishes deserve more than just words.
         </p>
 
         <button
           onClick={() => setLetterOpened(!letterOpened)}
-          className="mt-10 rounded-full border border-pink-300/30 px-8 py-4 text-pink-200 transition hover:bg-pink-400/10"
+          className="mt-10 rounded-full border border-pink-300/30 px-9 py-4 text-pink-200"
         >
           {letterOpened ? "Close Letter 💌" : "Read Your Letter 💌"}
         </button>
@@ -341,32 +407,39 @@ export default function Home() {
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 30 }}
-              className="mx-auto mt-10 max-w-2xl rounded-3xl border border-amber-200/20 bg-gradient-to-br from-purple-900/70 to-pink-900/40 p-8 text-left shadow-2xl md:p-12"
+              exit={{ opacity: 0 }}
+              className="mx-auto mt-12 max-w-2xl rounded-[30px] border border-amber-200/20 bg-purple-900/50 p-8 text-left md:p-12"
             >
-              <h3 className="mb-6 font-serif text-3xl text-amber-200">
+              <p className="mb-7 text-sm uppercase tracking-widest text-amber-200">
+                A little note for someone special
+              </p>
+
+              <h3 className="mb-7 font-serif text-3xl text-amber-200">
                 Dear Aarchi,
               </h3>
 
               <p className="leading-9 text-purple-50/80">
-                On your special day, I just want to wish you all the
-                happiness in the world.
-                <br />
-                <br />
-                May every new day bring you closer to your dreams. May
-                you always find reasons to laugh, people who appreciate
-                you, and opportunities that make you shine.
-                <br />
-                <br />
-                Keep being the wonderful person you are. Never stop
-                believing in yourself.
-                <br />
-                <br />
-                Wishing you a lifetime of beautiful memories, success,
-                love and happiness.
+                On your special day, I just want to wish you all
+                the happiness in the world.
+
+                <br /><br />
+
+                May every new day bring you closer to your dreams.
+                May you always find reasons to laugh, people who
+                appreciate you, and opportunities that make you shine.
+
+                <br /><br />
+
+                Keep being the wonderful person you are.
+                Never stop believing in yourself.
+
+                <br /><br />
+
+                Wishing you a lifetime of beautiful memories,
+                success, love and happiness.
               </p>
 
-              <p className="mt-8 font-serif text-2xl text-pink-200">
+              <p className="mt-9 font-serif text-2xl text-pink-200">
                 With lots of wishes and love ❤️
               </p>
             </motion.div>
@@ -374,44 +447,58 @@ export default function Home() {
         </AnimatePresence>
       </section>
 
-      {/* FINAL CELEBRATION */}
-      <section className="relative px-6 py-32 text-center">
+      {/* FINAL SECTION */}
+
+      <section className="relative z-10 px-6 py-36 text-center">
         <motion.div
-          animate={{ scale: [1, 1.1, 1] }}
+          animate={{ scale: [1, 1.2, 1] }}
           transition={{ duration: 3, repeat: Infinity }}
           className="mb-8 text-6xl"
         >
           ✨
         </motion.div>
 
-        <p className="mb-5 text-sm uppercase tracking-[0.5em] text-amber-200">
+        <p className="mb-6 text-xs uppercase tracking-[0.5em] text-amber-200">
           One last thing
         </p>
 
-        <h2 className="font-serif text-5xl leading-tight md:text-7xl">
+        <h2 className="font-serif text-5xl md:text-8xl">
           Keep Shining,
-          <span className="block bg-gradient-to-r from-pink-300 to-amber-200 bg-clip-text text-transparent">
+          <span className="mt-3 block text-pink-300">
             Aarchi!
           </span>
         </h2>
 
-        <p className="mx-auto mt-8 max-w-xl leading-8 text-purple-100/60">
-          This little website is just a reminder that you deserve all
-          the beautiful things life has to offer.
+        <p className="mx-auto mt-9 max-w-xl leading-9 text-purple-100/60">
+          This little website is just a reminder that you deserve
+          all the beautiful things life has to offer.
+          May your journey always be filled with happiness.
         </p>
 
         <button
           onClick={celebrate}
-          className="mt-12 rounded-full bg-gradient-to-r from-pink-500 via-purple-500 to-amber-500 px-10 py-5 font-semibold shadow-xl shadow-purple-500/20 transition hover:scale-105"
+          className="mt-12 rounded-full bg-gradient-to-r from-pink-500 via-purple-500 to-amber-500 px-11 py-5 font-semibold"
         >
           Celebrate Again 🎆
         </button>
 
-        <div className="mt-24 border-t border-white/10 pt-8 text-sm text-purple-200/40">
-          Made with <Heart className="mx-1 inline fill-pink-400 text-pink-400" size={13} /> for Aarchi
-          <p className="mt-2">A little website. A lot of love. ✨</p>
-        </div>
+        <footer className="mx-auto mt-28 max-w-4xl border-t border-white/10 pt-9">
+          <div className="flex items-center justify-center gap-2 text-sm text-purple-200/50">
+            Made with
+            <Heart className="fill-pink-400 text-pink-400" size={15} />
+            for Aarchi
+          </div>
+
+          <p className="mt-4 font-serif text-lg text-pink-200/70">
+            A little website. A lot of love. ✨
+          </p>
+
+          <p className="mt-8 text-xs tracking-widest text-purple-200/30">
+            HAPPY BIRTHDAY
+          </p>
+        </footer>
       </section>
+
     </main>
   );
 }
